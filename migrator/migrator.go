@@ -561,7 +561,11 @@ func (m Migrator) MigrateColumn(value interface{}, field *schema.Field, columnTy
 				v2, _ := strconv.ParseBool(field.DefaultValue)
 				alterColumn = v1 != v2
 			default:
-				alterColumn = dv != field.DefaultValue
+				expectedDefaultValue := field.DefaultValue
+				if realDataType == "jsonb" {
+					expectedDefaultValue = strings.Trim(expectedDefaultValue, `'`)
+				}
+				alterColumn = dv != expectedDefaultValue
 			}
 		}
 	}

@@ -279,10 +279,6 @@ func (schema *Schema) ParseField(fieldStruct reflect.StructField) *Field {
 				field.DefaultValueInterface = t
 			}
 		}
-		if field.HasDefaultValue && !skipParseDefaultValue {
-			field.DefaultValue = strings.Trim(field.DefaultValue, "'")
-			field.DefaultValue = strings.Trim(field.DefaultValue, `"`)
-		}
 	case reflect.Array, reflect.Slice:
 		if reflect.Indirect(fieldValue).Type().Elem() == ByteReflectType && field.DataType == "" {
 			field.DataType = Bytes
